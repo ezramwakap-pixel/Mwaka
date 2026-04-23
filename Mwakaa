@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MwakaP Business | Mafunzo</title>
+    <style>
+        /* Rangi za kisasa zinazovutia rika zote (Teal, Navy Blue, na Orange kidogo) */
+        :root {
+            --primary-color: #008080; /* Teal - inaleta utulivu na weledi */
+            --secondary-color: #2c3e50; /* Navy Blue - inaleta uaminifu */
+            --accent-color: #f39c12; /* Orange - Inavutia vijana */
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .header-text {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .header-text h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: gray;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .payment-info {
+            background-color: #e8f6f3;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none; /* Itajitokeza ukichagua kozi */
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #006666;
+        }
+
+        #login-form { display: none; } /* Imefichwa kwanza */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-text">
+        <h2>MwakaP Business</h2>
+        <p>Jukwaa la Biashara na Mafunzo</p>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showForm('register')">Jisajili Mpya</div>
+        <div class="tab" onclick="showForm('login')">Ingia (Login)</div>
+    </div>
+
+    <form id="register-form">
+        <div class="form-group">
+            <label>Jina Kamili</label>
+            <input type="text" placeholder="Mfano: Juma Shabani" required>
+        </div>
+        <div class="form-group">
+            <label>Namba ya Simu / WhatsApp</label>
+            <input type="text" placeholder="07XX XXX XXX" required>
+        </div>
+        <div class="form-group">
+            <label>Tengeneza Password</label>
+            <input type="password" placeholder="Siri yako" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Chagua Mafunzo Unayotaka</label>
+            <select id="course-select" onchange="showPaymentInfo()" required>
+                <option value="">-- Chagua Hapa --</option>
+                <option value="graphics">Mafunzo ya Graphics (Tsh 20,000/= kwa Wiki)</option>
+                <option value="ujasiriamali">Mafunzo ya Ujasiriamali (Tsh 15,000/= kwa Wiki)</option>
+            </select>
+        </div>
+
+        <div class="payment-info" id="payment-box">
+            <strong>Maelekezo ya Malipo:</strong><br>
+            Tafadhali lipia ada kulingana na chaguo lako kwenda:<br>
+            Mtandao: <b>Airtel Money</b><br>
+            Lipa Namba: <b>139950184</b><br>
+            Jina: <b>Ezra Mwakapande</b><br><br>
+            <i>Baada ya usajili, utahitaji 'Code ya Ruhusa' kutoka kwa Admin ili kuingia darasani.</i>
+        </div>
+
+        <button type="button" class="btn" onclick="submitRegistration()">Kamilisha Usajili</button>
+    </form>
+
+    <form id="login-form">
+        <div class="form-group">
+            <label>Namba ya Simu</label>
+            <input
